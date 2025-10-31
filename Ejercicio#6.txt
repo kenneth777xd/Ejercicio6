@@ -1,0 +1,45 @@
+#include <iostream>
+#include <cstdlib> 
+#include <limits>
+
+long long mcd(long long a, long long b) {
+    a = std::llabs(a);
+    b = std::llabs(b);
+    if (a == 0) return b;
+    if (b == 0) return a;
+
+    while (b != 0) {
+        long long r = a % b;
+        a = b;
+        b = r;
+    }
+    return a; // a es el MCD
+}
+
+long long mcm(long long a, long long b) {
+    if (a == 0 || b == 0) return 0;
+    long long g = mcd(a, b);
+
+    long long q = a / g;
+    long long res = q * b;
+
+    if (res < 0) res = -res;
+    return res;
+}
+
+int main() {
+    long long a, b;
+    std::cout << "Ingrese dos enteros: ";
+    if (!(std::cin >> a >> b)) {
+        std::cerr << "Entrada invalida.\n";
+        return 1;
+    }
+
+    long long g = mcd(a, b);
+    long long l = mcm(a, b);
+
+    std::cout << "MCD(" << a << ", " << b << ") = " << g << "\n";
+    std::cout << "mcm(" << a << ", " << b << ") = " << l << "\n";
+
+    return 0;
+}
